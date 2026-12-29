@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You-Me #2 — Hee Je Cho</title>
+<link rel="icon" type="image/png" href="media/favicon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14.5px/1.4 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;color:#000;background:#fff}
+a{color:inherit;text-decoration:none}a:hover{opacity:.5}
+nav{position:fixed;top:18px;left:18px;width:calc(26vw - 36px);display:flex;flex-direction:column;font-size:clamp(20px,2vw,34px);line-height:1.1}
+nav .name{font-size:clamp(34px,4.6vw,80px);line-height:.95;font-weight:800;letter-spacing:-.03em;margin-bottom:34px}
+nav small{font-size:inherit;margin-top:28px}
+main{margin-left:26vw;padding:18px 18px 40px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:42px 12px;align-items:start}
+.show{grid-column:1/-1;font-size:clamp(20px,2vw,34px);line-height:1.15;padding-bottom:8px}
+.show small{display:block;font-size:14.5px;margin-top:6px}
+img{display:block;width:100%;height:auto}
+.ph{aspect-ratio:4/5;background:#eee}
+figcaption{margin-top:7px;font-size:11px;line-height:1.2}figcaption i{display:block}
+h2{font-size:clamp(20px,2vw,34px);font-weight:400;margin-bottom:20px}
+.detail{display:grid;gap:12px;max-width:900px}.detail img{cursor:zoom-in}
+#box{position:fixed;inset:0;background:#fff;display:none;align-items:center;justify-content:center;z-index:9}
+#box.on{display:flex}#box img{width:auto;max-width:86vw;max-height:94vh}
+#box button{position:absolute;border:0;background:none;font-size:28px;color:#999;cursor:pointer;padding:16px}
+#x{top:0;right:0}#prev{left:0}#next{right:0}
+@media(max-width:700px){nav{position:static;width:auto;padding:18px 18px 0;font-size:20px}nav .name{margin-bottom:14px}nav small{margin-top:10px;font-size:14px}main{margin:0;padding:24px 18px}.grid{grid-template-columns:1fr}}
+#sub{display:flex;flex-direction:column;font-size:.55em;line-height:1.35;margin:4px 0 8px 14px}#sub[hidden]{display:none}#sub a.on{text-decoration:underline}
+.grid .work img{width:100%;aspect-ratio:3/4;height:auto;max-height:calc(100vh - 110px);object-fit:contain;object-position:left top}
+a:has(img):hover{opacity:1}
+.about h1{font-size:clamp(20px,2vw,34px);font-weight:400;line-height:1.1;margin-bottom:22px}
+.about .cols{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;font-size:16px;line-height:1.2}
+.about p{margin-bottom:19px}.about h3{font-size:16px;font-weight:400;text-transform:uppercase;text-decoration:underline;margin:38px 0 19px}
+.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:14px}
+.hs a{flex:0 0 auto;scroll-snap-align:start}.hs img{width:auto;height:min(74vh,720px)}
+@media(max-width:700px){.about .cols{grid-template-columns:1fr}.hs img{height:auto;width:78vw}}
+#years{display:flex;flex-direction:column;font-size:.55em;line-height:1.35;margin:4px 0 8px 14px}#years[hidden]{display:none}#years a{color:#bbb;transition:color .2s}#years a.on{color:#000}
+.yr{grid-column:1/-1;font-size:clamp(20px,2vw,34px);font-weight:400;line-height:1.1;scroll-margin-top:18px;margin-bottom:-22px}
+@media(max-width:700px){#years{flex-direction:row;gap:14px}}
+.hs.detail{max-width:none}.ex figure{width:min-content}.hs.ex img{height:min(66vh,640px)}.exhead{margin:-8px 0 14px}
+.grid .work{scroll-margin-top:18px}
+@media(max-width:700px){.hs.ex img{height:auto;width:80vw}}
+nav{bottom:18px}nav small{margin-top:auto;font-size:11px}
+@media(max-width:700px){nav small{margin-top:12px;font-size:11px}}
+.exnext{margin-top:28px;font-size:clamp(20px,2vw,34px);line-height:1.15}
+.exhead.winfo{margin:0 0 14px}p.detail{display:block}
+p.exnext.detail{font-size:14px;margin-top:18px}
+p.wnav{display:flex;justify-content:space-between;gap:24px;font-size:14px;margin-top:18px}
+h2:has(+.winfo){margin-bottom:6px}.exhead.winfo{margin-bottom:10px}
+@media(min-width:701px){main:has(.hs){padding-bottom:12px}main .hs{padding-bottom:8px}main .hs~.wnav,main .hs~.exnext{margin-top:10px}}
+@media(min-width:701px){nav a[href^="mailto"]{display:block;margin-top:24px}}
+.about .cols{grid-template-columns:222px minmax(0,620px);gap:32px;align-items:start}
+.about img.studio{display:block;width:100%;height:auto}
+.about .cv{margin-top:44px;max-width:952px;font-size:16px;line-height:1.2}
+@media(max-width:1000px){.about .cols{grid-template-columns:1fr}.about img.studio{max-width:222px}}
+.golink{margin-top:36px;font-size:16px}
+.stu img{cursor:zoom-in}
+nav a[href^="mailto"],nav a[href*="instagram.com"]{font-size:.62em;line-height:1.35}
+@media(max-width:700px){
+nav{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:6px;font-size:17px;padding:16px 18px 0}
+nav .name{order:0;width:100%;margin-bottom:6px;font-size:30px}
+nav .name br{display:none}
+nav>a{order:1;padding:4px 0}
+nav #years,nav #sub{order:2;width:100%}
+nav #years:empty{display:none}
+nav::before{content:"";order:3;width:100%}
+nav>a[href^="mailto"],nav>a[href*="instagram.com"]{order:4;font-size:13px}
+nav small{display:none}
+body::after{content:"©2027 Hee Je Cho";display:block;padding:32px 18px 24px;font-size:11px}
+}
+@media(max-width:700px){
+body{padding-top:58px}
+nav{position:fixed;top:0;left:0;right:0;bottom:auto;box-sizing:border-box;z-index:5;background:#fff;padding:12px 18px;transition:transform .25s}
+nav.open{box-shadow:0 8px 20px rgba(0,0,0,.08);padding-bottom:18px}
+nav.hide{transform:translateY(-100%)}
+nav .name{margin:0;font-size:26px}
+nav .name::after{content:"\2630";float:right;font-weight:400;font-size:22px}
+nav.open .name::after{content:"\2715"}
+nav:not(.open)>:not(.name),nav:not(.open)::before{display:none!important}
+nav.open{max-height:100vh;overflow:auto}
+}
+</style>
+</head>
+<body>
+<script>window.ROUTE="work-you-me-2"</script>
+<nav><a class="name" href="#">Hee Je <br>Cho</a><a href="#work">Work</a><div id="years"></div><a href="#studies">Studies</a><a href="#exhibitions">Exhibitions</a><div id="sub" hidden><a href="#ex-train">“Train Inspectors Every Day”</a><a href="#ex-circle">“Circle Becoming Body”</a><a href="#ex-symposium">“Internationales Kunst Symposium”</a></div><a href="#about">About</a><a href="mailto:captaxycho@naver.com">Email</a><a href="https://instagram.com/getneasy" target="_blank" rel="noopener">Instagram</a><small>©2027 Hee Je Cho</small></nav>
+<main id="app"></main>
+<script>
+// 전시 정보: 여기만 고치면 첫 화면에 반영됩니다
+const SHOW={title:"Here Comes the Sun",date:"January – mid February 2027",place:"Pacific Beach Library, San Diego"};
+// 작품: 아도비 Work 페이지 순서 그대로. photos 첫 장이 대표 사진, 디테일 컷은 뒤에 추가
+const WORKS=[
+{"slug": "cloud", "title": "vroomvroom", "year": 2025, "photos": ["images/cloud/01.jpg", "images/cloud/03.jpg"], "rows": [{"t": "vroomvroom", "medium": "Mixed media on canvas", "inch": "67×47 in", "cm": "170.2×119.4 cm"}], "note": ""},
+{"slug": "ningen-trap", "year": "2024", "title": "Ningen trap", "photos": ["images/ningen-trap/01.jpg", "images/ningen-trap/02.jpg", "images/ningen-trap/03.jpg", "images/ningen-trap/04.jpg", "images/ningen-trap/05.jpg"], "rows": [{"t": "Ningen trap", "medium": "Mixed medium", "inch": "77×48 in", "cm": "195.6×121.9 cm"}], "note": ""},
+{"slug": "one-and-only", "year": "2024", "title": "one&only", "photos": ["images/one-and-only/01.jpg", "images/one-and-only/02.jpg"], "rows": [{"t": "one&only", "medium": "", "inch": "", "cm": ""}], "note": ""},
+{"slug": "strawberry", "year": "2024", "title": "Abstracted Strawberry painting", "photos": ["images/strawberry/01.jpg", "images/strawberry/02.jpg", "images/strawberry/03.jpg", "images/strawberry/04.jpg"], "rows": [{"t": "Abstracted Strawberry painting", "medium": "Acrylic and canvas", "inch": "", "cm": ""}], "note": ""},
+{"slug": "ghost-man", "year": "2025", "title": "Ghost man", "photos": ["images/ghost-man/01.jpg","images/ghost-man/02.jpg","images/ghost-man/03.jpg"], "rows": [{"t": "Ghost man", "medium": "", "inch": "", "cm": ""}], "note": ""},
+{"slug": "what-i-think-i-am", "year": "2024", "title": "What I Think I Am But What Actually I Am", "photos": ["images/what-i-think-i-am/01.jpg", "images/what-i-think-i-am/02.jpg", "images/what-i-think-i-am/03.jpg", "images/what-i-think-i-am/04.jpg", "images/what-i-think-i-am/05.jpg"], "rows": [{"t": "What I Think I Am But What Actually I Am", "medium": "Mixed media on canvas", "inch": "48×72 in", "cm": "121.9×182.9 cm"}], "note": ""},
+{"slug": "moon-sunny-side-up", "year": "2024", "title": "Moon / Sunny side up", "photos": ["images/moon-sunny-side-up/01.jpg"], "rows": [{"t": "Moon / Sunny side up", "medium": "Acrylic on canvas", "inch": "22×28 in", "cm": "55.9×71.1 cm"}], "note": ""},
+{"slug": "orangehotchilimango", "title": "OrangehotchiliMango", "year": "2024", "photos": ["images/orangehotchilimango/01.jpg", "images/orangehotchilimango/02.jpg", "images/orangehotchilimango/03.jpg", "images/orangehotchilimango/04.jpg", "images/orangehotchilimango/05.jpg"], "rows": [{"t": "OrangehotchiliMango", "medium": "Mixed media on tape", "inch": "32×85 in", "cm": "81.3×215.9 cm"}], "note": ""},
+{"slug": "untitled-synchronize", "title": "Untitled (synchronize)", "year": "2024", "photos": ["images/untitled-synchronize/01.jpg", "images/untitled-synchronize/02.jpg", "images/untitled-synchronize/03.jpg"], "rows": [{"t": "Untitled (synchronize)", "medium": "Spray on paper", "inch": "48×78 in", "cm": "121.9×198.1 cm"}], "note": ""},
+{"slug": "domu-domu", "title": "Domu Domu", "year": "2024", "photos": ["images/domu-domu/01.jpg", "images/domu-domu/02.jpg", "images/domu-domu/03.jpg", "images/domu-domu/04.jpg"], "rows": [{"t": "Domu Domu", "medium": "Mixed media on tape", "inch": "47×47 in", "cm": "119.4×119.4 cm"}], "note": ""},
+{"slug": "today-is", "title": "Today is", "year": "2024", "photos": ["images/today-is/01.jpg", "images/today-is/02.jpg", "images/today-is/03.jpg"], "rows": [{"t": "Today is", "medium": "Mixed media", "inch": "48×72 in", "cm": "121.9×182.9 cm"}], "note": ""},
+{"slug": "rigidorange-2", "title": "RigidOrange #2", "year": "2024", "photos": ["images/rigidorange-2/01.jpg", "images/rigidorange-2/02.jpg", "images/rigidorange-2/03.jpg", "images/rigidorange-2/04.jpg"], "rows": [{"t": "RigidOrange #2", "medium": "Mixed media on tape", "inch": "39×43 in", "cm": "99.1×109.2 cm"}], "note": ""},
+{"slug": "untitled", "title": "Untitled", "year": "2024", "photos": ["images/untitled/01.jpg", "images/untitled/02.jpg", "images/untitled/03.jpg", "images/untitled/04.jpg"], "rows": [{"t": "Untitled", "medium": "Mixed media", "inch": "58×15 in", "cm": "147.3×38.1 cm"}], "note": ""},
+{"slug": "no-brainer", "title": "No Brainer", "year": "2024", "photos": ["images/no-brainer/01.jpg", "images/no-brainer/02.jpg", "images/no-brainer/03.jpg", "images/no-brainer/04.jpg"], "rows": [{"t": "No Brainer", "medium": "Gumball, acrylic, hotglue, etc on foam", "inch": "20×28 in", "cm": "50.8×71.1 cm"}], "note": ""},
+{"slug": "soba", "title": "SoBa", "year": "2024", "photos": ["images/soba/01.jpg", "images/soba/02.jpg", "images/soba/03.jpg", "images/soba/04.jpg", "images/soba/05.jpg"], "rows": [{"t": "SoBa", "medium": "Mixed media on paper", "inch": "37×47 in", "cm": "94.0×119.4 cm"}], "note": ""},
+{"slug": "hand", "title": "Hand", "year": "2024", "photos": ["images/hand/01.jpg", "images/hand/02.jpg", "images/hand/03.jpg"], "rows": [{"t": "Hand", "medium": "Mixed media on paper", "inch": "47×39 in", "cm": "119.4×99.1 cm"}], "note": ""},
+{"slug": "you-me-2", "title": "You-Me #2", "year": "2024", "photos": ["images/you-me-2/01.jpg", "images/you-me-2/02.jpg", "images/you-me-2/03.jpg"], "rows": [{"t": "You-Me #2", "medium": "Mixed media on canvas", "inch": "44×56 in", "cm": "111.8×142.2 cm"}], "note": ""},
+{"slug": "rigidorange", "title": "RigidOrange", "year": "2024", "photos": ["images/rigidorange/01.jpg", "images/rigidorange/02.jpg"], "rows": [{"t": "RigidOrange", "medium": "Mixed media on tape", "inch": "49×59 in", "cm": "124.5×149.9 cm"}], "note": ""},
+{"slug": "xx", "title": "XX", "year": "2023", "photos": ["images/xx/01.jpg", "images/xx/02.jpg"], "rows": [{"t": "XX", "medium": "Mixed media on canvas and terracotta mask", "inch": "70×47 in", "cm": "177.8×119.4 cm"}], "note": ""},
+{"slug": "ohho", "title": "OHHO", "year": "2023", "photos": ["images/ohho/01.jpg", "images/ohho/02.jpg", "images/ohho/03.jpg", "images/ex-train/07.jpg"], "rows": [{"t": "OHHO (Oh, right/ HO, it become)", "medium": "Mixed media on canvas, plastic bag mask, earplugs, fishing hook", "inch": "70×47 in", "cm": "177.8×119.4 cm"}], "note": "", "under": {"3": "Installation view, <i>“Train Inspectors Every Day”</i>Franz-Flemming, Leipzig, Germany, Sept 2023"}},
+{"slug": "from-toddler-to-present", "title": "From Toddler to Present", "year": "2023", "photos": ["images/from-toddler-to-present/01.jpg", "images/from-toddler-to-present/02.jpg", "images/from-toddler-to-present/03.jpg", "images/ex-train/04.jpg"], "rows": [{"t": "From Toddler to Present", "medium": "Mixed media on canvas", "inch": "67×43 in", "cm": "170.2×109.2 cm"}], "note": "", "under": {"3": "Installation view, <i>“Train Inspectors Every Day”</i>Franz-Flemming, Leipzig, Germany, Sept 2023"}},
+{"slug": "untitledbut-i-had-grass-is-greener-in-my-mind-bu", "title": "Untitled(but, I had \"grass is greener,\" in my mind But)", "year": "2023", "photos": ["images/untitledbut-i-had-grass-is-greener-in-my-mind-bu/01.jpg", "images/untitledbut-i-had-grass-is-greener-in-my-mind-bu/02.jpg"], "rows": [{"t": "Untitled(but, I had \"grass is greener,\" in my mind But)", "medium": "Mixed media on canvas", "inch": "28×39 in", "cm": "71.1×99.1 cm"}], "note": "Exhibition shot at the Pilotenkueche space, Leipzig, Germany 2023"},
+{"slug": "drape-relic-from-doppelganger", "title": "Drape Relic From Doppelganger", "year": "2023", "photos": ["images/drape-relic-from-doppelganger/01.jpg", "images/drape-relic-from-doppelganger/02.jpg", "images/drape-relic-from-doppelganger/03.jpg", "images/drape-relic-from-doppelganger/04.jpg", "images/drape-relic-from-doppelganger/05.jpg", "images/drape-relic-from-doppelganger/06.jpg"], "rows": [{"t": "Drape Relic From Doppelganger", "medium": "Mixed media on canvas, cargo stripe, gumball, grommet", "inch": "85×73 in", "cm": "215.9×185.4 cm"}], "note": "Exhibition shot at Alte Handelsschule, Leipzig, Germany 2023"},
+{"slug": "untitled-vagabond-series", "title": "Untitled (Spider web - Vagabond series)", "year": "2023", "photos": ["images/untitled-vagabond-series/01.jpg", "images/untitled-vagabond-series/02.jpg"], "rows": [{"t": "Untitled (Spider web - Vagabond series)", "medium": "Mixed media on canvas, gumball", "inch": "71×55 in", "cm": "180.3×139.7 cm"}], "note": ""},
+{"slug": "is-it-me-or-is-it-me-4-pieces-of-portrait", "title": "Is It Me or Is It Me?", "year": "2023", "photos": ["images/is-it-me-or-is-it-me-4-pieces-of-portrait/01.jpg", "images/is-it-me-or-is-it-me-4-pieces-of-portrait/02.jpg", "images/is-it-me-or-is-it-me-4-pieces-of-portrait/03.jpg", "images/is-it-me-or-is-it-me-4-pieces-of-portrait/04.jpg"], "rows": [{"t": "Is It Me or Is It Me? (V)", "medium": "Acrylic on canvas", "inch": "23×20 in", "cm": "58.4×50.8 cm"}, {"t": "Is It Me or Is It Me?", "medium": "Acrylic on canvas", "inch": "23×20 in", "cm": "58.4×50.8 cm"}], "note": "", "caps": ["<i>Is It Me or Is It Me? (V)</i>Acrylic on canvas<br>23×20 in · 58.4×50.8 cm", "<i>Is It Me or Is It Me?</i>Acrylic on canvas<br>23×20 in · 58.4×50.8 cm", "<i>Is It Me or Is It Me?</i>Acrylic on canvas<br>23×20 in · 58.4×50.8 cm", "<i>Is It Me or Is It Me?</i>Acrylic on canvas, gumball<br>28×20 in · 71.1×50.8 cm"]},
+{"slug": "bluesky", "title": "Bluesky", "year": "2022", "photos": ["images/bluesky/01.jpg", "images/bluesky/02.jpg", "images/bluesky/03.jpg", "images/bluesky/04.jpg", "images/bluesky/05.jpg"], "rows": [{"t": "Bluesky", "medium": "", "inch": "", "cm": ""}], "note": ""},
+{"slug": "bohemian-rhapsody", "title": "Bohemian Rhapsody (Vagabond series)", "year": "2022", "photos": ["images/bohemian-rhapsody/01.jpg", "images/bohemian-rhapsody/02.jpg", "images/bohemian-rhapsody/03.jpg", "images/bohemian-rhapsody/04.jpg"], "rows": [{"t": "Bohemian Rhapsody (Vagabond series)", "medium": "Mixed media on canvas", "inch": "64×51 in", "cm": "162.6×129.5 cm"}], "note": ""},
+{"slug": "untitled-vagabond-series-1", "title": "Untitled (Grid - Vagabond series)", "year": "2022", "photos": ["images/untitled-vagabond-series-1/01.jpg", "images/untitled-vagabond-series-1/02.jpg", "images/untitled-vagabond-series-1/03.jpg", "images/untitled-vagabond-series-1/04.jpg"], "rows": [{"t": "Untitled (Grid #1 - Vagabond Series)", "medium": "Mixed media on canvas", "inch": "51×51 in", "cm": "129.5×129.5 cm"}, {"t": "Untitled (Grid #2 - Vagabond Series)", "medium": "Mixed media on canvas", "inch": "39×31 in", "cm": "99.1×78.7 cm"}], "note": "", "caps": ["<i>Untitled (Grid #1 - Vagabond Series)</i>Mixed media on canvas<br>51×51 in · 129.5×129.5 cm", "", "<i>Untitled (Grid #2 - Vagabond Series)</i>Mixed media on canvas<br>39×31 in · 99.1×78.7 cm", ""]},
+{"slug": "untitlted-colors-vagabond-series", "title": "Inside Me (Colors - Vagabond series)", "year": "2022", "photos": ["images/untitlted-colors-vagabond-series/01.jpg", "images/untitlted-colors-vagabond-series/02.jpg", "images/untitlted-colors-vagabond-series/03.jpg", "images/untitlted-colors-vagabond-series/04.jpg", "images/untitlted-colors-vagabond-series/05.jpg", "images/untitlted-colors-vagabond-series/06.jpg", "images/untitlted-colors-vagabond-series/07.jpg", "images/untitlted-colors-vagabond-series/08.jpg"], "rows": [{"t": "Inside Me (Colors - Vagabond series)", "medium": "Mixed media on canvas", "inch": "39×31 in", "cm": "99.1×78.7 cm"}], "note": ""},
+{"slug": "ghost-series-north", "title": "Ghost series (North)", "year": "2022", "photos": ["images/ghost-series-north/01.jpg", "images/ghost-series-north/02.jpg"], "rows": [{"t": "Ghost series (North)", "medium": "Mixed media on canvas", "inch": "57×47 in", "cm": "144.8×119.4 cm"}], "note": ""},
+{"slug": "ghost-series-south", "title": "Ghost series (South)", "year": "2022", "photos": ["images/ghost-series-south/01.jpg", "images/ghost-series-south/02.jpg", "images/ghost-series-south/03.jpg", "images/ghost-series-south/04.jpg"], "rows": [{"t": "Ghost series (South)", "medium": "Mixed media on canvas", "inch": "57×47 in", "cm": "144.8×119.4 cm"}], "note": ""},
+{"slug": "ghost-series-east", "title": "Ghost series (East)", "year": "2022", "photos": ["images/ghost-series-east/01.jpg", "images/ghost-series-east/02.jpg", "images/ghost-series-east/03.jpg"], "rows": [{"t": "Ghost series (East)", "medium": "Mixed media on canvas", "inch": "57×47 in", "cm": "144.8×119.4 cm"}], "note": ""},
+{"slug": "ghost-series-west-south-north-east", "title": "Ghost series (West)", "year": "2022", "photos": ["images/ghost-series-west-south-north-east/01.jpg", "images/ghost-series-west-south-north-east/02.jpg", "images/ghost-series-west-south-north-east/03.jpg", "images/ghost-series-west-south-north-east/04.jpg"], "rows": [{"t": "Ghost series (West)", "medium": "Mixed media on canvas", "inch": "57×47 in", "cm": "144.8×119.4 cm"}], "note": ""},
+{"slug": "wow-mom-series", "title": "WoW MoM (series)", "year": "2022", "photos": ["images/wow-mom-series/01.jpg", "images/wow-mom-series/02.jpg"], "rows": [{"t": "WoW MoM Series #1", "medium": "Mixed media on paper and foam board", "inch": "67×51 in", "cm": "170.2×129.5 cm"}], "note": ""},
+{"slug": "wow-mom-series-2", "title": "WoW MoM Series #2", "year": "2022", "photos": ["images/wow-mom-series-2/01.jpg", "images/wow-mom-series-2/02.jpg"], "rows": [{"t": "WoW MoM Series #2", "medium": "Mixed media on canvas", "inch": "71×51 in", "cm": "180.3×129.5 cm"}], "note": ""},
+{"slug": "you-me", "title": "You-Me", "year": "2021", "photos": ["images/you-me/01.jpg", "images/you-me/02.jpg", "images/you-me/03.jpg", "images/you-me/04.jpg", "images/you-me/05.jpg"], "rows": [{"t": "You-Me", "medium": "Mixed media on 4 canvas", "inch": "114×44 in", "cm": "289.6×111.8 cm"}], "note": ""},
+{"slug": "poseidon-poseidon-poseidon-oh-you-little-fucker", "title": "Poseidon, Poseidon, Poseidon, oh you little fucker", "year": "2021", "photos": ["images/poseidon-poseidon-poseidon-oh-you-little-fucker/01.jpg", "images/poseidon-poseidon-poseidon-oh-you-little-fucker/02.jpg", "images/poseidon-poseidon-poseidon-oh-you-little-fucker/03.jpg", "images/poseidon-poseidon-poseidon-oh-you-little-fucker/04.jpg", "images/poseidon-poseidon-poseidon-oh-you-little-fucker/05.jpg", "images/poseidon-poseidon-poseidon-oh-you-little-fucker/06.jpg", "images/poseidon-poseidon-poseidon-oh-you-little-fucker/07.jpg"], "rows": [{"t": "Poseidon, Poseidon, Poseidon, oh you little fucker", "medium": "Mixed media on foam board", "inch": "64×51 in", "cm": "162.6×129.5 cm"}], "note": "This is an homage to the Hellenistic sculpture “Laocoön and His Sons.”"}
+];
+const img=(src,alt)=>src?`<img src="${src}" alt="${alt}" loading="lazy">`:`<div class="ph">사진 자리</div>`;
+const cap=(w,full)=>`<figcaption>`+w.rows.map(r=>`<i>${r.t}, ${w.year}</i>${[r.medium,r.inch,r.cm].filter(Boolean).join("<br>")}`).join("<br>")+(full&&w.note?`<br><br>${w.note}`:"")+`</figcaption>`;
+const STUDIO=["images/studio/01.jpg", "images/studio/02.jpg", "images/studio/03.jpg", "images/studio/04.jpg", "images/studio/05.jpg"];
+const STUDIES=["images/studies/01.jpg", "images/studies/02.jpg", "images/studies/03.jpg", "images/studies/04.jpg", "images/studies/05.jpg", "images/studies/06.jpg", "images/studies/07.jpg", "images/studies/08.jpg", "images/studies/09.jpg", "images/studies/10.jpg", "images/studies/11.jpg", "images/studies/12.jpg", "images/studies/13.jpg", "images/studies/14.jpg", "images/studies/15.jpg", "images/studies/16.jpg", "images/studies/17.jpg", "images/studies/18.jpg", "images/studies/19.jpg", "images/studies/20.jpg", "images/studies/21.jpg", "images/studies/22.jpg"];
+const EX={"ex-train":["Train Inspectors Every Day","Sept 2023 · Franz-Flemming, Leipzig, Germany"],"ex-circle":["Circle Becoming Body","Aug 2023 · Alte Handelsschule, Leipzig, Germany"],"ex-symposium":["Internationales Kunst Symposium","July 2023 · Parkfriedhof, Leipzig, Germany<br>8th symposium, “Grenzen verschieben”"]};
+const exBlock=k=>`<p><i>“${EX[k][0]}”</i><br>${EX[k][1]}</p><br>`;
+const MULTI=true;
+const EXFILE={"ex-train":"train-inspectors-every-day","ex-circle":"circle-becoming-body","ex-symposium":"kunst-symposium"};
+function pageFile(h){if(!h||h==="work")return "index.html";if(h.startsWith("y-"))return "index.html#"+h;return (EXFILE[h]||h)+".html"}
+function pageName(h){const w=WORKS.find(x=>"work-"+x.slug===h);const n=w?(w.caps?w.title:w.rows[0].t):EX[h]?EX[h][0]:{studies:"Studies",exhibitions:"Exhibitions",about:"About",studio:"Studio",contact:"Contact"}[h]||(/^study-/.test(h)?"Study "+h.slice(6):"");return n?n+" — Hee Je Cho":"Hee Je Cho"}
+function links(){if(MULTI)document.querySelectorAll('a[href^="#"]').forEach(a=>{const r=a.getAttribute("href").slice(1);a.dataset.r=r;a.setAttribute("href",pageFile(r))})}
+let cur=location.hash.slice(1)||window.ROUTE||"";
+function go(h){cur=h;try{history.pushState(null,"","#"+h)}catch(e){}render();scrollTo(0,0)}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();go(a.getAttribute("href").slice(1))});
+const EXP={"ex-train": ["t:At Franz Flemming Strasse, Leipzig, Germany 2023 - Pilotenkueche space", "images/ex-train/07.jpg","t:(Left Side) XX, 70”x47”, Mixed media on canvas and terracotta mask 2023 (Right side) OHHO (Oh, right/ HO, it become), 70”x47”, Mixed media on canvas, plastic bag mask, earplugs, fishing hook 2023", "images/ex-train/03.jpg", "images/ex-train/04.jpg", "t:From Toddler to Present, 67”x43”, Mixed media on canvas 2023", "images/ex-train/05.jpg", "t:Installation of 4 pieces - Untitled (but, I had “grass is greener,” in my mind. But), 39”x28”, Mixed media on canvas 2023 a)Two Street Masks, 8”x8”, mixed media on plastic bagb) Facade, 43”x43”, mixed media on canvas", "images/ex-train/06.jpg", "t:Untitled (but, I had “grass is greener,” in my mind. But), 39”x28”, Mixed media on canvas 2023", "images/ex-train/08.jpg", "t:Installation shot", "images/ex-train/02.jpg"], "ex-circle": ["t:At Franz Flemming Strasse, Leipzig, Germany 2023 - Pilotenkueche space", "images/ex-circle/01.jpg", "images/ex-circle/02.jpg", "t:Drape Relic from Doppelganger, 85”x73”, Mixed media on canvas, cargo stripe, gumball, grommet 2023", "images/ex-circle/03.jpg", "images/ex-circle/04.jpg", "t:Is It Me or Is It Me?, 28”x20”, Acrylic on canvas, gumball 2023", "images/ex-circle/05.jpg", "t:Is It Me or Is It Me? (V), 23”x20”, Acrylic on canvas 2023 Is It Me or Is It Me?, 23”x20”, Acrylic on canvas 2023Is It Me or Is It Me?, 23”x20”, Acrylic on canvas 2023", "images/ex-circle/06.jpg", "images/ex-circle/07.jpg", "images/ex-circle/08.jpg", "images/ex-circle/09.jpg"], "ex-symposium": ["images/ex-symposium/01.jpg", "images/ex-symposium/02.jpg", "images/ex-symposium/03.jpg", "images/ex-symposium/04.jpg","images/ex-symposium/05.jpg"]};
+const exPage=k=>{const items=[];let head="";EXP[k].forEach((s,i)=>{if(!s.startsWith("t:"))items.push([s,""]);else if(!i)head=s.slice(2);else if(items.length)items[items.length-1][1]=s.slice(2)});
+return (head?`<p class="exhead">${head}</p>`:"")+`<div class="hs ex detail">`+items.map(([s,c])=>`<figure><img src="${s}" alt=""><figcaption>${c}</figcaption></figure>`).join("")+`</div>`};
+const COVER={"ex-train":"images/ex-train/02.jpg","ex-circle":"images/ex-circle/01.jpg","ex-symposium":"images/ex-symposium/01.jpg"};
+WORKS.sort((a,b)=>b.year-a.year);
+const YEARS=[...new Set(WORKS.map(w=>String(w.year)))];
+document.getElementById("years").innerHTML=YEARS.map(y=>`<a href="#y-${y}">${y}</a>`).join("");
+function spy(){
+  const yr=document.getElementById("years"),first=[...document.querySelectorAll(".grid a.work[id]")];if(yr.hidden||!first.length)return;
+  let on=first[0];for(const a of first)if(a.getBoundingClientRect().top<=innerHeight*.4)on=a;
+  if(scrollY>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-4)on=first[first.length-1];
+  yr.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.hash.slice(1)===on.id));
+}
+addEventListener("scroll",spy,{passive:true});
+function render(){
+  const h=cur,app=document.getElementById("app");document.title=pageName(h);requestAnimationFrame(links);
+  const yr=document.getElementById("years");yr.hidden=!(h==="work"||h.startsWith("y-"));requestAnimationFrame(()=>requestAnimationFrame(spy));
+  if(h.startsWith("y-"))requestAnimationFrame(()=>{const el=document.getElementById(h);if(el)el.scrollIntoView()});
+  const sm=document.getElementById("sub");sm.hidden=!(h==="exhibitions"||EX[h]);sm.querySelectorAll("a").forEach(a=>a.classList.toggle("on",(a.dataset.r||a.hash.slice(1))===h));
+  if(EX[h]){const ks=Object.keys(EX),i=ks.indexOf(h);app.innerHTML=`<h2><i>${EX[h][0]}</i></h2><p class="exhead winfo">${EX[h][1]}</p>`+exPage(h)+`<p class="wnav">`+[-1,1].map(d=>{if(d<0&&i===0)return "<span></span>";const k=ks[(i+d+ks.length)%ks.length],n=`<i>${EX[k][0]}</i>`;return `<a href="#${k}">${d<0?"← "+n:n+" →"}</a>`}).join("")+`</p>`}
+  else if(h.startsWith("work-")&&WORKS.some(x=>"work-"+x.slug===h)){
+    const w=WORKS.find(x=>"work-"+x.slug===h),p=w.photos;
+    const info=w.caps?`${w.year}`:w.rows.map(r=>[`${w.year}`,r.medium,r.inch,r.cm].filter(Boolean).join("<br>")).join("<br><br>");app.innerHTML=`<h2><i>${w.caps?w.title:w.rows[0].t}</i></h2><p class="exhead winfo">`+info+(w.note?`<br><br>${w.note}`:"")+`</p><div class="hs ex detail">`+p.map((s,i)=>`<figure>${img(s,w.slug)}${w.caps&&w.caps[i]?`<figcaption>${w.caps[i]}</figcaption>`:""}${w.under&&w.under[i]?`<figcaption>${w.under[i]}</figcaption>`:""}</figure>`).join("")+`</div><p class="wnav">`+[-1,1].map(d=>{if(d<0&&WORKS.indexOf(w)===0)return "<span></span>";const o=WORKS[(WORKS.indexOf(w)+d+WORKS.length)%WORKS.length],n=`<i>${o.caps?o.title:o.rows[0].t}</i>`;return `<a href="#work-${o.slug}">${d<0?"← "+n:n+" →"}</a>`}).join("")+`</p>`;
+  }else if(h==="studies")app.innerHTML=`<h2>Studies</h2><div class="hs">`+STUDIES.map((s,i)=>`<a href="#study-${i+1}"><figure><img src="${s}" alt="Study ${i+1}" ></figure></a>`).join("")+`</div>`;
+  else if(/^study-\d+$/.test(h)&&STUDIES[h.slice(6)-1])app.innerHTML=`<article class="detail"><img src="${STUDIES[h.slice(6)-1]}" alt="Study"><p><a href="#studies">← Back to studies</a></p></article>`;
+  else if(h==="exhibitions")app.innerHTML=`<h2>Exhibitions</h2><div class="hs ex">`+Object.keys(EX).map(k=>`<a href="#${k}"><figure><img src="${COVER[k]}" alt="${EX[k][0]}"><figcaption><i>“${EX[k][0]}”</i>${EX[k][1]}</figcaption></figure></a>`).join("")+`</div>`;
+  else if(h==="studio")app.innerHTML=`<h2>Studio</h2><div class="hs stu">`+STUDIO.map((s,i)=>`<figure><img src="${s}" alt="Studio ${i+1}"></figure>`).join("")+`</div><p class="golink"><a href="#about">← About</a></p>`;
+  else if(h==="about")app.innerHTML=`<div class="about"><h1>Hee Je Cho<br>b. 1991, Seoul<br>Lives &amp; works in San Diego</h1><div class="cols"><div><img class="studio" src="media/studio.webp" alt="Hee Je Cho working in the studio"></div><div class="stmt"><p>Artist Statement</p><p>My practice explores duality not as a static balance, but as a dialectical engine where opposing forces collide. Meaningful form emerges when freedom and control, or transience and permanence, meet through friction and compromise.</p><p>Using pouring techniques, I tilt and turn heavy paint to enlist gravity, seeking a color field that is simultaneously controlled and uncontrolled—much like an improvised jazz session. Atop these fluid grounds, I layer grids, minimal geometries, and playful character faces. Grids navigate the threshold between freedom and constraint, reflecting my belief that opposites can operate as one (1+1=1, or 1+1=3).</p><p>Everyday tape and fluorescent hues introduce fleeting urgency to examine what transcends impermanence, revealing how the temporary can endure. Finally, comic-inspired faces bring warmth and humor, serving as a ray of sunlight that unpacks complex ideas and lights the way forward.</p></div></div><div class="cv"><p>Selected CV</p><h3>Education</h3><p>School of the Art Institute of Chicago. BFA, Merit Scholarship. (2012–2015)<br>Han Ok Carpentry School, Daegu. Certificate in Traditional Korean Carpentry, Master Course. (2021–2022)</p><h3>Solo Exhibition</h3><p>2027<br>Here Comes the Sun. Pacific Beach Library. San Diego. CA. (Upcoming)</p><h3>Group Exhibitions</h3><p>2023<br>Train Inspectors Every Day. Franz-Flemming. Leipzig. Germany.<br>Circle Becoming Body. Alte Handelsschule. Leipzig. Germany.<br>Internationales Kunst Symposium. Parkfriedhof. Leipzig. Germany.</p><h3>Residencies</h3><p>2023<br>Pilotenkueche. Leipzig. Germany.</p><p>2016<br>Artinn. Jaipur. India.</p><h3>Artist Talk</h3><p>2023<br>The Third Room, Besserleben. Leipzig. Germany.</p></div><p class="golink"><a href="#studio">Studio →</a></p></div>`;
+  else if(h==="contact")app.innerHTML=`<h2>Contact</h2><p><a href="mailto:captaxycho@naver.com">captaxycho@naver.com</a><br><a href="https://instagram.com/getneasy" target="_blank" rel="noopener">@getneasy</a></p>`;
+  else app.innerHTML=`<div class="grid"><div class="show">${SHOW.title}<small>${SHOW.date} — ${SHOW.place}</small></div>`+WORKS.map((w,i)=>`<a class="work" ${i&&WORKS[i-1].year==w.year?"":`id="y-${w.year}" `}href="#work-${w.slug}"><figure>${img(w.photos[0].replace("images/","images/thumb/"),w.slug)}${cap(w)}</figure></a>`).join("")+"</div>";
+  scrollTo(0,0);
+}
+document.addEventListener("wheel",e=>{const s=e.target.closest(".hs");if(!s||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const m=s.scrollWidth-s.clientWidth;if((e.deltaY<0&&s.scrollLeft<=0)||(e.deltaY>0&&s.scrollLeft>=m-1))return;e.preventDefault();s.scrollLeft+=e.deltaY},{passive:false});
+addEventListener("popstate",()=>{cur=location.hash.slice(1)||window.ROUTE||"";render()});render();
+</script>
+<div id="box"><button id="x" aria-label="Close">×</button><button id="prev" aria-label="Previous">‹</button><img alt=""><button id="next" aria-label="Next">›</button></div>
+<script>
+const box=document.getElementById("box"),big=box.querySelector("img");let list=[],n=0;
+function show(i){n=(i+list.length)%list.length;big.src=list[n];box.classList.add("on")}
+document.addEventListener("click",e=>{if(e.target.matches(".detail img,.stu img")){list=[...document.querySelectorAll(".detail img,.stu img")].map(x=>x.src);show(list.indexOf(e.target.src))}});
+document.getElementById("x").onclick=()=>box.classList.remove("on");
+document.getElementById("prev").onclick=()=>show(n-1);
+document.getElementById("next").onclick=()=>show(n+1);
+addEventListener("keydown",e=>{if(!box.classList.contains("on"))return;if(e.key==="Escape")box.classList.remove("on");if(e.key==="ArrowLeft")show(n-1);if(e.key==="ArrowRight")show(n+1)});
+document.addEventListener("click",e=>{if(e.target.closest("nav a,.detail a"))box.classList.remove("on")});
+</script>
+<script>
+// 가로 스크롤 페이지: 사진 높이를 창에 맞춰 아래 버튼이 화면 안에 보이게
+function fit(){
+  const imgs=[...document.querySelectorAll("#app .hs img")];if(!imgs.length)return;
+  if(innerWidth<=700){imgs.forEach(i=>i.style.height="");return}
+  let h=Math.min(innerHeight*.74,720);const set=()=>imgs.forEach(i=>i.style.height=h+"px");set();
+  for(let n=0;n<8;n++){const over=document.getElementById("app").getBoundingClientRect().bottom+scrollY-innerHeight;if(over<=0||h<=260)break;h=Math.max(260,h-over-1);set()}
+}
+new MutationObserver(fit).observe(document.getElementById("app"),{childList:true});
+document.getElementById("app").addEventListener("load",fit,true);
+addEventListener("resize",fit);fit();
+</script>
+<script>
+// 모바일: 내리면 상단바 숨김, 올리면 표시, 이름을 누르면 메뉴
+(()=>{const nav=document.querySelector("nav"),mq=matchMedia("(max-width:700px)");let y=scrollY;
+document.addEventListener("click",e=>{if(!mq.matches)return;
+if(e.target.closest("nav .name")){e.preventDefault();e.stopPropagation();nav.classList.toggle("open")}
+else if(e.target.closest("nav a")||!e.target.closest("nav"))nav.classList.remove("open")},true);
+addEventListener("scroll",()=>{const d=scrollY-y;if(Math.abs(d)<6)return;
+if(d>0&&scrollY>70){nav.classList.add("hide");nav.classList.remove("open")}else nav.classList.remove("hide");y=scrollY},{passive:true});})();
+</script>
+</body>
+</html>
