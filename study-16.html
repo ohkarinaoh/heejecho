@@ -138,7 +138,7 @@ const EX={"ex-train":["Train Inspectors Every Day","Sept 2023 · Franz-Flemming,
 const exBlock=k=>`<p><i>“${EX[k][0]}”</i><br>${EX[k][1]}</p><br>`;
 const MULTI=true;
 const EXFILE={"ex-train":"train-inspectors-every-day","ex-circle":"circle-becoming-body","ex-symposium":"kunst-symposium"};
-function pageFile(h){if(!h||h==="work")return "index.html";if(h.startsWith("y-"))return "index.html#"+h;return (EXFILE[h]||h)+".html"}
+function pageFile(h){if(!h)return "index.html";if(h==="work")return "index.html#work";if(h.startsWith("y-"))return "index.html#"+h;return (EXFILE[h]||h)+".html"}
 function pageName(h){const w=WORKS.find(x=>"work-"+x.slug===h);const n=w?(w.caps?w.title:w.rows[0].t):EX[h]?EX[h][0]:{studies:"Studies",exhibitions:"Exhibitions",about:"About",studio:"Studio",contact:"Contact"}[h]||(/^study-/.test(h)?"Study "+h.slice(6):"");return n?n+" — Hee Je Cho":"Hee Je Cho"}
 function links(){if(MULTI)document.querySelectorAll('a[href^="#"]').forEach(a=>{const r=a.getAttribute("href").slice(1);a.dataset.r=r;a.setAttribute("href",pageFile(r))})}
 let cur=location.hash.slice(1)||window.ROUTE||"";
